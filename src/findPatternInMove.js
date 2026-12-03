@@ -39,14 +39,18 @@ module.exports = function (data, sign, vertex, {library = null} = {}) {
   let neighbors = getNeighbors(vertex, width, height)
 
   // Check atari & capture
+  // We want to return suicide before atari,
+  // but need to calculate capture before suicide
+  // (since a capture is never suicide)
+
+  let isAtari = false
 
   for (let [nx, ny] of neighbors) {
     if (data[ny][nx] !== -sign) continue
 
     let libertyCount = getPseudoLibertyCount([nx, ny], data)
     if (libertyCount === 1) return getDummyPatternMatch('Take')
-    if (libertyCount === 2)
-      return getDummyPatternMatch('Atari', 'https://senseis.xmp.net/?Atari')
+    if (libertyCount === 2) isAtari = true
   }
 
   // Check suicide
@@ -58,6 +62,9 @@ module.exports = function (data, sign, vertex, {library = null} = {}) {
   if (getPseudoLibertyCount(vertex, nextData) === 0) {
     return getDummyPatternMatch('Suicide', 'https://senseis.xmp.net/?Suicide')
   }
+
+  if (isAtari)
+    return getDummyPatternMatch('Atari', 'https://senseis.xmp.net/?Atari')
 
   // Check connection
 
