@@ -134,6 +134,22 @@ otherwise an object of the following form:
 }
 ```
 
+### `*boardmatcher.findPatternsInMove(data, sign, vertex[, options])`
+
+- See
+  [`boardmatcher.nameMove()`](#boardmatchernamemovedata-sign-vertex-options).
+
+A generator function that yields every pattern that fits the given move, in the
+same format as
+[`boardmatcher.findPatternInMove()`](#boardmatcherfindpatterninmovedata-sign-vertex-options)
+and in the same priority order. Each match of a pattern is yielded once, taking
+symmetry into account.
+
+Please note that a "suicide" move yields no other shapes after it, and a "take"
+move can only yield some very basic patterns (e.g. atari, fill, connect, tengen,
+hoshi). This is a limitation of the current implementation, not part of the API
+contract, and it can change in a future version.
+
 ### `*boardmatcher.matchCorner(data, pattern)`
 
 - `data` [`<BoardData>`](#board-data)
