@@ -19,6 +19,18 @@ t.test('should name suicides', t => {
   t.end()
 })
 
+t.test('should name suicide, not atari, when both match', t => {
+  let board = [...Array(19)].map(() => Array(19).fill(0))
+
+  board[0][4] = -1
+  board[1][4] = 1
+  board[0][6] = -1
+  board[1][5] = -1
+
+  t.equal(boardmatcher.nameMove(board, 1, [5, 0]), 'Suicide')
+  t.end()
+})
+
 t.test('should name takes', t => {
   t.equal(boardmatcher.nameMove(data.unfinished, -1, [0, 0]), 'Take')
   t.equal(boardmatcher.nameMove(data.unfinished, 1, [14, 15]), 'Take')
