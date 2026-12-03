@@ -99,3 +99,55 @@ test('should yield each match of a shape once', () => {
     2,
   )
 })
+
+test('should use the match function of a library pattern', () => {
+  let board = boardWithStones([
+    [3, 0, 1],
+    [4, 0, -1],
+  ])
+  let custom = {
+    name: 'Custom',
+    vertices: [],
+    match: (data, vertex) =>
+      data[vertex[1]][vertex[0]] === 1
+        ? [{symmetryIndex: 0, invert: false, anchors: [vertex], vertices: []}]
+        : [],
+  }
+  let hane = require('../library').find(({name}) => name === 'Hane')
+  let results = [
+    ...boardmatcher.findPatternsInMove(board, 1, [4, 1], {
+      library: [custom, hane],
+    }),
+  ]
+
+  assert.deepEqual(
+    results.map(({pattern}) => pattern.name),
+    ['Atari', 'Custom', 'Hane'],
+  )
+  assert.equal(results[1].pattern, custom)
+})
+
+test('should yield every result of a match function', () => {
+  let match = {symmetryIndex: 0, invert: false, anchors: [], vertices: []}
+  let custom = {name: 'Custom', vertices: [], match: () => [match, match]}
+
+  assert.deepEqual(names(data.empty, 1, [9, 9], {library: [custom]}), [
+    'Custom',
+    'Custom',
+    'Tengen',
+  ])
+})
+
+test('should not call match functions for a take', () => {
+  let custom = {
+    name: 'Custom',
+    vertices: [],
+    match: () => {
+      throw new Error('called')
+    },
+  }
+
+  assert.deepEqual(names(data.unfinished, -1, [2, 7], {library: [custom]}), [
+    'Take',
+  ])
+})

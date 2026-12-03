@@ -68,7 +68,8 @@ A pattern object is an object of the following form:
     size?: <Integer> | null,
     type?: 'corner' | null,
     anchors?: <SignedVertex[]> | null,
-    vertices: <SignedVertex[]>
+    vertices: <SignedVertex[]>,
+    match?: ((data: BoardData, vertex: Vertex) => Iterable<Match>) | null
 }
 ```
 
@@ -83,6 +84,13 @@ A pattern object is an object of the following form:
   corners, whatever the size of the board. Without `size`, an anchor has to be
   nearer to its own corner than to the others. Otherwise, the pattern will be
   invariant to translations.
+- If `match` is set, a pattern in a library passed to
+  [`findPatternsInMove`](#boardmatcherfindpatternsinmovedata-sign-vertex-options)
+  or
+  [`findPatternInMove`](#boardmatcherfindpatterninmovedata-sign-vertex-options)
+  calls that function instead of using the internal matcher. The results from
+  that function call will be directly yielded, without the symmetry
+  deduplication that normal matches get.
 
 ### Match
 

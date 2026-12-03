@@ -86,6 +86,14 @@ function* findPatternsInMove(data, sign, vertex, options) {
 
   if (!isTake) {
     for (let pattern of library) {
+      if (pattern.match != null) {
+        for (let match of pattern.match(nextData, vertex)) {
+          yield {pattern, match}
+        }
+
+        continue
+      }
+
       // A board may match the same pattern in several symmetries
       // We track matched stones so we don't report the same shape twice
       let matchedVertexSets = new Set()
