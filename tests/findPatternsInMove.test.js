@@ -1,4 +1,5 @@
-const t = require('tap')
+const {test} = require('node:test')
+const assert = require('node:assert/strict')
 const boardmatcher = require('..')
 const data = require('./data')
 
@@ -12,17 +13,15 @@ let boardWithStones = stones => {
   return board
 }
 
-t.test('should yield only Pass for a pass', t => {
-  t.same(names(data.unfinished, 1, [-1, -1]), ['Pass'])
-  t.end()
+test('should yield only Pass for a pass', () => {
+  assert.deepEqual(names(data.unfinished, 1, [-1, -1]), ['Pass'])
 })
 
-t.test('should yield nothing for an occupied point', t => {
-  t.same(names(data.unfinished, 1, [0, 1]), [])
-  t.end()
+test('should yield nothing for an occupied point', () => {
+  assert.deepEqual(names(data.unfinished, 1, [0, 1]), [])
 })
 
-t.test('should yield only Suicide, even when atari matches', t => {
+test('should yield only Suicide, even when atari matches', () => {
   let board = boardWithStones([
     [4, 0, -1],
     [4, 1, 1],
@@ -30,22 +29,20 @@ t.test('should yield only Suicide, even when atari matches', t => {
     [5, 1, -1],
   ])
 
-  t.same(names(board, 1, [5, 0]), ['Suicide'])
-  t.end()
+  assert.deepEqual(names(board, 1, [5, 0]), ['Suicide'])
 })
 
-t.test('should not yield Suicide for a take', t => {
+test('should not yield Suicide for a take', () => {
   let custom = JSON.parse(JSON.stringify(data.unfinished))
 
   custom[6][12] = 1
   custom[8][12] = 1
   custom[7][13] = 1
 
-  t.notOk(names(custom, -1, [12, 7]).includes('Suicide'))
-  t.end()
+  assert.ok(!names(custom, -1, [12, 7]).includes('Suicide'))
 })
 
-t.test('should yield Take before Atari', t => {
+test('should yield Take before Atari', () => {
   let board = boardWithStones([
     [4, 5, -1],
     [4, 4, 1],
@@ -56,21 +53,19 @@ t.test('should yield Take before Atari', t => {
     [7, 5, 1],
   ])
 
-  t.same(names(board, 1, [5, 5]), ['Take', 'Atari'])
-  t.end()
+  assert.deepEqual(names(board, 1, [5, 5]), ['Take', 'Atari'])
 })
 
-t.test('should yield shapes after Atari', t => {
+test('should yield shapes after Atari', () => {
   let board = boardWithStones([
     [3, 0, 1],
     [4, 0, -1],
   ])
 
-  t.same(names(board, 1, [4, 1]), ['Atari', 'Hane'])
-  t.end()
+  assert.deepEqual(names(board, 1, [4, 1]), ['Atari', 'Hane'])
 })
 
-t.test('should yield Atari once when the move ataris two groups', t => {
+test('should yield Atari once when the move ataris two groups', () => {
   let board = boardWithStones([
     [4, 0, -1],
     [6, 0, -1],
@@ -78,27 +73,29 @@ t.test('should yield Atari once when the move ataris two groups', t => {
     [6, 1, 1],
   ])
 
-  t.equal(names(board, 1, [5, 0]).filter(name => name === 'Atari').length, 1)
-  t.end()
+  assert.equal(
+    names(board, 1, [5, 0]).filter(name => name === 'Atari').length,
+    1,
+  )
 })
 
-t.test('should yield Fill without Connect', t => {
+test('should yield Fill without Connect', () => {
   let result = names(data.unfinished, -1, [0, 4])
 
-  t.ok(result.includes('Fill'))
-  t.notOk(result.includes('Connect'))
-  t.end()
+  assert.ok(result.includes('Fill'))
+  assert.ok(!result.includes('Connect'))
 })
 
-t.test('should yield hoshis after shapes', t => {
-  t.same(names(boardWithStones([[9, 4, 1]]), 1, [9, 3]), ['Stretch', 'Hoshi'])
-  t.end()
+test('should yield hoshis after shapes', () => {
+  assert.deepEqual(names(boardWithStones([[9, 4, 1]]), 1, [9, 3]), [
+    'Stretch',
+    'Hoshi',
+  ])
 })
 
-t.test('should yield each match of a shape once', t => {
-  t.equal(
+test('should yield each match of a shape once', () => {
+  assert.equal(
     names(data.unfinished, 1, [3, 3]).filter(name => name === 'Cut').length,
     2,
   )
-  t.end()
 })

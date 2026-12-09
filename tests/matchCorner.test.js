@@ -1,8 +1,9 @@
-const t = require('tap')
+const {test} = require('node:test')
+const assert = require('node:assert/strict')
 const boardmatcher = require('..')
 const data = require('./data')
 
-t.test('should match corner', t => {
+test('should match corner', () => {
   let vertices = []
   let height = data.finished.length
   let width = data.finished[0].length
@@ -17,7 +18,7 @@ t.test('should match corner', t => {
 
   let matches = [...boardmatcher.matchCorner(data.finished, {vertices})]
 
-  t.same(matches[0], {
+  assert.deepEqual(matches[0], {
     symmetryIndex: 0,
     invert: false,
     anchors: [],
@@ -30,7 +31,7 @@ t.test('should match corner', t => {
     }),
   ]
 
-  t.same(matches[0], {
+  assert.deepEqual(matches[0], {
     symmetryIndex: 0,
     invert: true,
     anchors: [],
@@ -46,17 +47,15 @@ t.test('should match corner', t => {
     }),
   ]
 
-  t.same(matches[0], {
+  assert.deepEqual(matches[0], {
     symmetryIndex: 3,
     invert: false,
     anchors: [],
     vertices: vertices.map(([v, _]) => v),
   })
-
-  t.end()
 })
 
-t.test('should not match patterns in the center of the board', t => {
+test('should not match patterns in the center of the board', () => {
   let vertices = []
 
   for (let x = 5; x <= 10; x++) {
@@ -69,6 +68,5 @@ t.test('should not match patterns in the center of the board', t => {
 
   let matches = [...boardmatcher.matchCorner(data.finished, {vertices})]
 
-  t.equal(matches.length, 0)
-  t.end()
+  assert.equal(matches.length, 0)
 })

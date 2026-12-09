@@ -1,8 +1,9 @@
-const t = require('tap')
+const {test} = require('node:test')
+const assert = require('node:assert/strict')
 const boardmatcher = require('..')
 const data = require('./data')
 
-t.test('should match pattern', t => {
+test('should match pattern', () => {
   let pattern = {
     anchors: [
       [[0, 2], 1],
@@ -18,24 +19,22 @@ t.test('should match pattern', t => {
   let matches = [
     ...boardmatcher.matchPattern(data.unfinished, [14, 2], pattern),
   ]
-  t.same(matches.map(x => x.symmetryIndex).sort(), [3, 7])
-  t.same(matches[0].anchors, [
+  assert.deepEqual(matches.map(x => x.symmetryIndex).sort(), [3, 7])
+  assert.deepEqual(matches[0].anchors, [
     [16, 2],
     [14, 2],
   ])
-  t.same(matches[0].vertices, [
+  assert.deepEqual(matches[0].vertices, [
     [15, 3],
     [14, 3],
     [15, 2],
   ])
 
   matches = [...boardmatcher.matchPattern(data.unfinished, [0, 5], pattern)]
-  t.same(matches.map(x => x.symmetryIndex).sort(), [0, 1, 5, 7])
-
-  t.end()
+  assert.deepEqual(matches.map(x => x.symmetryIndex).sort(), [0, 1, 5, 7])
 })
 
-t.test('should respect size property of pattern', t => {
+test('should respect size property of pattern', () => {
   let pattern = {
     anchors: [
       [[0, 2], 1],
@@ -53,11 +52,10 @@ t.test('should respect size property of pattern', t => {
     ...boardmatcher.matchPattern(data.unfinished, [14, 2], pattern),
   ]
 
-  t.equal(matches.length, 0)
-  t.end()
+  assert.equal(matches.length, 0)
 })
 
-t.test('should respect corner type of pattern', t => {
+test('should respect corner type of pattern', () => {
   let pattern = {
     anchors: [
       [[0, 2], 1],
@@ -74,7 +72,7 @@ t.test('should respect corner type of pattern', t => {
   let matches = [
     ...boardmatcher.matchPattern(data.unfinished, [14, 2], pattern),
   ]
-  t.equal(matches.length, 0)
+  assert.equal(matches.length, 0)
 
   pattern = {
     anchors: [
@@ -90,7 +88,5 @@ t.test('should respect corner type of pattern', t => {
   }
 
   matches = [...boardmatcher.matchPattern(data.unfinished, [14, 2], pattern)]
-  t.same(matches.map(x => x.symmetryIndex).sort(), [1, 6])
-
-  t.end()
+  assert.deepEqual(matches.map(x => x.symmetryIndex).sort(), [1, 6])
 })
