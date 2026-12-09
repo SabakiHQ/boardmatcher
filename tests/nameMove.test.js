@@ -73,3 +73,130 @@ test('should name hoshis correctly', () => {
   assert.equal(boardmatcher.nameMove(data.empty, 1, [3, 3]), '4-4 Point')
   assert.equal(boardmatcher.nameMove(data.empty, 1, [15, 15]), '4-4 Point')
 })
+
+// '.' empty, 'X' black, 'O' white
+function parseBoard(rows) {
+  return rows.map(row =>
+    [...row.replace(/\s/g, '')].map(c => (c === 'X' ? 1 : c === 'O' ? -1 : 0)),
+  )
+}
+
+test('should count the liberties of bent groups correctly', () => {
+  // The black three have one liberty, which both of its neighbours share.
+  // Counting it twice used to leak into the white stones around.
+  let capture = parseBoard([
+    'X X O . . . .',
+    'X . O . . . .',
+    'O O . . . . .',
+    '. . . . . . .',
+    '. . . . . . .',
+    '. . . . . . .',
+    '. . . . . . .',
+  ])
+
+  assert.equal(boardmatcher.nameMove(capture, -1, [1, 1]), 'Take')
+
+  // Capturing with a stone that has no liberty of its own until then.
+  let captureInside = parseBoard([
+    'X X O . . . .',
+    'X . X X . . .',
+    'O X . X . . .',
+    '. X X . . . .',
+    '. . . . . . .',
+    '. . . . . . .',
+    '. . . . . . .',
+  ])
+
+  assert.equal(boardmatcher.nameMove(captureInside, -1, [1, 1]), 'Take')
+
+  let atari = parseBoard([
+    'X X X . . . .',
+    'X . O . . . .',
+    'O O . . . . .',
+    '. . . . . . .',
+    '. . . . . . .',
+    '. . . . . . .',
+    '. . . . . . .',
+  ])
+
+  assert.equal(boardmatcher.nameMove(atari, -1, [3, 0]), 'Atari')
+})
+
+test('should agree with the rules about takes, suicides and ataris', () => {
+  // Reference: flood fill the chain at a vertex and collect its liberties.
+  let getLiberties = (board, [x, y]) => {
+    let sign = board[y][x]
+    let chain = new Set([`${x},${y}`])
+    let liberties = new Set()
+    let queue = [[x, y]]
+
+    while (queue.length > 0) {
+      let [vx, vy] = queue.pop()
+
+      for (let [nx, ny] of [
+        [vx - 1, vy],
+        [vx + 1, vy],
+        [vx, vy - 1],
+        [vx, vy + 1],
+      ]) {
+        if (board[ny] == null || board[ny][nx] == null) continue
+
+        let key = `${nx},${ny}`
+
+        if (board[ny][nx] === 0) {
+          liberties.add(key)
+        } else if (board[ny][nx] === sign && !chain.has(key)) {
+          chain.add(key)
+          queue.push([nx, ny])
+        }
+      }
+    }
+
+    return liberties.size
+  }
+
+  let checked = 0
+
+  for (let board of [data.unfinished, data.finished]) {
+    for (let y = 0; y < board.length; y++) {
+      for (let x = 0; x < board[y].length; x++) {
+        if (board[y][x] !== 0) continue
+
+        for (let sign of [1, -1]) {
+          let enemies = [
+            [x - 1, y],
+            [x + 1, y],
+            [x, y - 1],
+            [x, y + 1],
+          ]
+            .filter(([nx, ny]) => board[ny] != null && board[ny][nx] === -sign)
+            .map(vertex => getLiberties(board, vertex))
+          let after = board.map(row => [...row])
+
+          after[y][x] = sign
+
+          let expected = enemies.includes(1)
+            ? 'Take'
+            : getLiberties(after, [x, y]) === 0
+              ? 'Suicide'
+              : enemies.includes(2)
+                ? 'Atari'
+                : null
+          let name = boardmatcher.nameMove(board, sign, [x, y])
+
+          if (expected != null || ['Take', 'Suicide', 'Atari'].includes(name)) {
+            assert.equal(
+              name,
+              expected,
+              `${sign > 0 ? 'black' : 'white'} at ${x}, ${y}`,
+            )
+          }
+
+          checked++
+        }
+      }
+    }
+  }
+
+  assert.equal(checked, 608)
+})
