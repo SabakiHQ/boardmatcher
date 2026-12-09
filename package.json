@@ -7,7 +7,6 @@
     "test": "node --test --test-timeout=60000 --experimental-test-coverage --test-coverage-include=\"src/**\" \"tests/*.test.js\"",
     "format": "prettier \"**/*.{js,md}\" --write",
     "format-check": "prettier \"**/*.{js,md}\" --check",
-    "format-watch": "onchange \"**/*.{js,md}\" -- prettier {{changed}} --write",
     "build": "node ./build.js",
     "prepublishOnly": "npm run build"
   },
@@ -41,7 +40,6 @@
   },
   "devDependencies": {
     "@sabaki/sgf": "^3.4.4",
-    "onchange": "^7.1.0",
     "prettier": "^3.9.6"
   }
 }
