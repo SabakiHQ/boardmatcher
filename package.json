@@ -3,6 +3,11 @@
   "version": "1.3.0",
   "description": "Finds patterns & shapes in Go board arrangements and names moves.",
   "main": "./src/main.js",
+  "files": [
+    "src",
+    "library/index.js",
+    "library/library.json"
+  ],
   "scripts": {
     "test": "node --test --test-timeout=60000 --experimental-test-coverage --test-coverage-include=\"src/**\" \"tests/*.test.js\"",
     "format": "prettier \"**/*.{js,md}\" --write",
