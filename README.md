@@ -78,8 +78,11 @@ A pattern object is an object of the following form:
 - If `size` is set, this pattern only matches on square boards with the given
   size.
 - If `type` is set to `'corner'`, this pattern takes the relative position to
-  the corner into account. Otherwise, the pattern will be invariant to
-  translations.
+  the corner into account: its vertices count from the top left corner, and it
+  matches there and, mirrored and turned accordingly, in the other three
+  corners, whatever the size of the board. Without `size`, an anchor has to be
+  nearer to its own corner than to the others. Otherwise, the pattern will be
+  invariant to translations.
 
 ### Match
 

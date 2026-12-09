@@ -70,3 +70,23 @@ test('should not match patterns in the center of the board', () => {
 
   assert.equal(matches.length, 0)
 })
+
+test('should match corner patterns on the edge and on boards of any shape', () => {
+  let match = (width, height, stone, vertex) => {
+    let board = [...Array(height)].map(() => Array(width).fill(0))
+
+    board[stone[1]][stone[0]] = 1
+
+    return [...boardmatcher.matchCorner(board, {vertices: [[vertex, 1]]})].map(
+      x => x.symmetryIndex,
+    )
+  }
+
+  // The last line used to be taken for the first one.
+  assert.deepEqual(match(19, 19, [18, 0], [18, 0]), [0, 7])
+  assert.deepEqual(match(19, 19, [0, 0], [18, 0]), [1, 6])
+  assert.deepEqual(match(19, 19, [18, 5], [0, 5]), [1])
+  assert.deepEqual(match(19, 9, [3, 7], [15, 3]), [])
+  assert.deepEqual(match(19, 9, [3, 5], [15, 3]), [3])
+  assert.deepEqual(match(7, 1, [6, 0], [0, 0]), [1, 3, 5, 7])
+})
