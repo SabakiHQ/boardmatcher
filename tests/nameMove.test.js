@@ -74,6 +74,50 @@ test('should name hoshis correctly', () => {
   assert.equal(boardmatcher.nameMove(data.empty, 1, [15, 15]), '4-4 Point')
 })
 
+test('should use the given library, or the default without options', () => {
+  let board = [...Array(9)].map(() => Array(9).fill(0))
+  let library = [{name: 'Anything', anchors: [[[0, 0], 1]], vertices: []}]
+
+  board[2][2] = 1
+
+  assert.equal(boardmatcher.nameMove(board, 1, [6, 6], {library}), 'Anything')
+  assert.equal(boardmatcher.nameMove(board, 1, [6, 6], {library: []}), null)
+
+  for (let options of [undefined, null, {}, {library: null}]) {
+    assert.equal(boardmatcher.nameMove(board, 1, [3, 3], options), 'Diagonal')
+  }
+})
+
+test('should name the side star points by board size', () => {
+  let names = (size, sign = 1) => {
+    let board = [...Array(size)].map(() => Array(size).fill(0))
+    let result = []
+
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if (boardmatcher.nameMove(board, sign, [x, y]) === 'Hoshi')
+          result.push([x, y])
+      }
+    }
+
+    return result
+  }
+
+  assert.deepEqual(names(7), [])
+  assert.deepEqual(names(13), [
+    [6, 3],
+    [3, 6],
+    [9, 6],
+    [6, 9],
+  ])
+  assert.deepEqual(names(19, -1), [
+    [9, 3],
+    [3, 9],
+    [15, 9],
+    [9, 15],
+  ])
+})
+
 // '.' empty, 'X' black, 'O' white
 function parseBoard(rows) {
   return rows.map(row =>

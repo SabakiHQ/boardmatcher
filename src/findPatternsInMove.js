@@ -7,7 +7,8 @@ const {
   getUnnamedHoshis,
 } = require('./helper')
 
-function* findPatternsInMove(data, sign, vertex, {library = null} = {}) {
+function* findPatternsInMove(data, sign, vertex, options) {
+  let {library = null} = options || {}
   let height = data.length
   let width = data.length === 0 ? 0 : data[0].length
   let isPass = sign === 0 || vertex == null || !hasVertex(vertex, width, height)
