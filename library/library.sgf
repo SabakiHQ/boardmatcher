@@ -77,6 +77,10 @@
     ;AB[md][pd]N[High Enclosure]C[- url: https://senseis.xmp.net/?4474Enclosure
 - type: corner]CR[la][ma][na][oa][pa][qa][ra][sa][lb][mb][nb][ob][pb][qb][rb][sb][lc][mc][nc][oc][pc][qc][rc][sc][ld][nd][od][qd][rd][sd][le][me][ne][oe][pe][qe][re][se]MA[md][pd]
   )(
+    ;AB[ed]AW[de][fe]N[Peep]CR[ee][ef]MA[ed]C[- url: https://senseis.xmp.net/?Peep]
+  )(
+    ;AB[fe][df]AW[de][ef]N[Peep]CR[ee][ed]MA[fe]C[- url: https://senseis.xmp.net/?Peep]
+  )(
     ;AB[dd][de][ef][ff][fd]N[Mouth Shape]CR[ec][ed][fe][ge]MA[dd][fd][de][ef][ff]C[- url: https://senseis.xmp.net/?MouthShape]
   )(
     ;AB[dd][de][fd][ff]N[Table Shape]MA[dd][fd][de][ff]CR[ed][ee][fe][ge]C[- url: https://senseis.xmp.net/?TableShape]
@@ -126,6 +130,8 @@
     ;AB[dd][gd]N[Two-Point Jump]MA[dd][gd]CR[ed][fd]C[- url: https://senseis.xmp.net/?TwoPointJump]
   )(
     ;AB[dd][ge]N[Large Knight]MA[dd][ge]CR[ed][fd][ee][fe]C[- url: https://senseis.xmp.net/?LargeKnightsMove]
+  )(
+    ;AB[dd][he]N[Very Large Knight]MA[dd][he]CR[ed][fd][gd][ee][fe][ge]C[- url: https://senseis.xmp.net/?VeryLargeKnightsMove]
   )(
     ;PL[B]N[3-3 Point Invasion]C[- url: https://senseis.xmp.net/?SanSanInvasion
 - type: corner]AE[dd]AB[qc]CR[na][nb][nc][nd][oa][ob][oc][od][oe][pa][pb][pc][pe][pf][qa][qb][qd][qe][qf][ra][rb][rc][rd][re][rf][sa][sb][sc][sd][se][sf]MA[qc]AW[pd]
