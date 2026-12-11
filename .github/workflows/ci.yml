@@ -1,6 +1,9 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [master]
+  pull_request:
 
 jobs:
   test:
@@ -14,7 +17,9 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - run: npm ci
-      # build.js generates library/library.json, which the suite loads via
-      # the default pattern library. Build before running the tests.
+      - run: npm run format-check
+      # library.json is committed; it has to be what build.js makes of
+      # library.sgf.
       - run: npm run build
+      - run: git diff --exit-code library/library.json
       - run: npm test

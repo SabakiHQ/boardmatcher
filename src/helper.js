@@ -14,7 +14,7 @@ exports.getPseudoLibertyCount = function (
   [x, y],
   data,
   visited = [],
-  result = []
+  result = [],
 ) {
   let height = data.length
   let width = data.length === 0 ? 0 : data[0].length

@@ -32,12 +32,12 @@ for (let node of root.children) {
         anchors,
         vertices,
       },
-      data
-    )
+      data,
+    ),
   )
 }
 
 fs.writeFileSync(
   join(__dirname, 'library', 'library.json'),
-  JSON.stringify(library)
+  JSON.stringify(library),
 )
