@@ -27,8 +27,8 @@ exports.getPseudoLibertyCount = function (
     if (result.length >= 3) break
     if (data[ny][nx] === -sign || visited.some(exports.equals([nx, ny])))
       continue
-    if (data[ny][nx] === 0 && !result.some(exports.equals([nx, ny]))) {
-      result.push([nx, ny])
+    if (data[ny][nx] === 0) {
+      if (!result.some(exports.equals([nx, ny]))) result.push([nx, ny])
       continue
     }
 

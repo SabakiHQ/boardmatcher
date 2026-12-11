@@ -74,7 +74,7 @@ A pattern object is an object of the following form:
 
 - `name` and `url` are irrelevant for the
   [`matchCorner`](#boardmatchermatchcornerdata-pattern) and
-  [`matchShape`](#boardmatchermatchshapedata-anchor-pattern).
+  [`matchPattern`](#boardmatchermatchpatterndata-anchor-pattern).
 - If `size` is set, this pattern only matches on square boards with the given
   size.
 - If `type` is set to `'corner'`, this pattern takes the relative position to
@@ -158,7 +158,7 @@ contract, and it can change in a future version.
 A generator function that yields all [matches](#match) of the given `pattern` on
 `data`. `pattern` will be regarded as corner type regardless of its type.
 
-### `*boardmatcher.matchShape(data, anchor, pattern)`
+### `*boardmatcher.matchPattern(data, anchor, pattern)`
 
 - `data` [`<BoardData>`](#board-data)
 - `anchor` [`<Vertex>`](#vertex)
