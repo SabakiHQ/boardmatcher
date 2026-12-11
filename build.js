@@ -25,6 +25,15 @@ for (let node of root.children) {
     }
   }
 
+  // The corner patterns are drawn in the top right corner. Their coordinates
+  // count from the top left one.
+  if (data.type === 'corner') {
+    let flip = ([[x, y], sign]) => [[18 - x, y], sign]
+
+    anchors = anchors.map(flip)
+    vertices = vertices.map(flip)
+  }
+
   library.push(
     Object.assign(
       {

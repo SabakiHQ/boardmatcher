@@ -88,6 +88,81 @@ test('should use the given library, or the default without options', () => {
   }
 })
 
+test('should name corner points by their distance on any board size', () => {
+  let name = (size, vertex) =>
+    boardmatcher.nameMove(
+      [...Array(size)].map(() => Array(size).fill(0)),
+      1,
+      vertex,
+    )
+
+  for (let size of [9, 13, 19]) {
+    let far = size - 1
+
+    assert.equal(name(size, [2, 2]), '3-3 Point')
+    assert.equal(name(size, [3, 2]), '3-4 Point')
+    assert.equal(name(size, [far - 2, 3]), '3-4 Point')
+    assert.equal(name(size, [3, far - 3]), '4-4 Point')
+  }
+
+  for (let size of [13, 19]) {
+    let far = size - 1
+
+    assert.equal(name(size, [4, 2]), '3-5 Point')
+    assert.equal(name(size, [far - 3, 4]), '4-5 Point')
+    assert.equal(name(size, [4, far - 4]), '5-5 Point')
+    assert.equal(name(size, [far - 2, far - 5]), '6-3 Point')
+    assert.equal(name(size, [5, 3]), '6-4 Point')
+  }
+
+  // On 9x9 the fifth line is the middle: these belong to no corner.
+  assert.equal(name(9, [4, 2]), 'Hoshi')
+  assert.equal(name(9, [4, 3]), null)
+  assert.equal(name(9, [4, 4]), 'Tengen')
+})
+
+test('should name approaches and enclosures on smaller boards', () => {
+  let board = [...Array(13)].map(() => Array(13).fill(0))
+
+  board[3][10] = -1
+  assert.equal(boardmatcher.nameMove(board, 1, [8, 2]), 'Low Approach')
+  assert.equal(boardmatcher.nameMove(board, -1, [8, 2]), 'Low Enclosure')
+})
+
+test('should not take shapes near a corner for corner patterns', () => {
+  let board = stones => {
+    let result = [...Array(19)].map(() => Array(19).fill(0))
+
+    for (let [x, y, sign] of stones) result[y][x] = sign
+
+    return result
+  }
+
+  // One-point jumps along and towards the fourth line, corner empty. Turned
+  // the other way round, these stones are a high enclosure.
+  assert.equal(
+    boardmatcher.nameMove(board([[12, 3, 1]]), 1, [14, 3]),
+    'One-Point Jump',
+  )
+  assert.equal(
+    boardmatcher.nameMove(board([[14, 5, 1]]), 1, [14, 3]),
+    'One-Point Jump',
+  )
+
+  // Black encloses his own corner with a white stone far away on the side.
+  assert.equal(
+    boardmatcher.nameMove(
+      board([
+        [16, 3, 1],
+        [12, 3, -1],
+      ]),
+      1,
+      [14, 2],
+    ),
+    'Low Enclosure',
+  )
+})
+
 test('should name the side star points by board size', () => {
   let names = (size, sign = 1) => {
     let board = [...Array(size)].map(() => Array(size).fill(0))

@@ -14,12 +14,15 @@ module.exports = function* (data, pattern) {
     let representatives = getBoardSymmetries([x, y], width, height)
 
     for (let i = 0; i < hypotheses.length; i++) {
+      if (representatives[i] == null) {
+        hypotheses[i] = hypothesesInvert[i] = false
+        continue
+      }
+
       let [x, y] = representatives[i]
 
-      if (hypotheses[i] && (data[y] == null || data[y][x] !== sign))
-        hypotheses[i] = false
-      if (hypothesesInvert[i] && (data[y] == null || data[y][x] !== -sign))
-        hypothesesInvert[i] = false
+      if (data[y][x] !== sign) hypotheses[i] = false
+      if (data[y][x] !== -sign) hypothesesInvert[i] = false
     }
 
     if (!hypotheses.includes(true) && !hypothesesInvert.includes(true)) return
