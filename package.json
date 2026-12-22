@@ -5,6 +5,7 @@
   "main": "./src/main.js",
   "files": [
     "src",
+    "library/index.d.ts",
     "library/index.js",
     "library/library.json"
   ],
